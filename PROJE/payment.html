@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Payment</title>
+<link href="style.css" rel="stylesheet"/>
+</head>
+<body>
+<div style="max-width:420px; margin:90px auto; padding:22px; border:1px solid rgba(255,255,255,0.08); border-radius:14px; background:rgba(0,0,0,0.25);">
+<h2 style="color:#fff; margin-bottom:16px;">Enter Card Details</h2>
+<form id="paymentForm">
+<!-- ✅ CARDHOLDER NAME -->
+<div class="form-group">
+<label style="color:#cbd5e1;">Cardholder Name</label>
+<input id="cardName" placeholder="Name Surname" required="" type="text"/>
+</div>
+<div class="form-group">
+<label style="color:#cbd5e1;">Card Number</label>
+<input id="cardNumber" maxlength="19" placeholder="1234 5678 9012 3456" required="" type="text"/>
+</div>
+<div class="form-group">
+<label style="color:#cbd5e1;">Expiration Date</label>
+<input id="expDate" maxlength="5" placeholder="MM/YY" required="" type="text"/>
+</div>
+<div class="form-group">
+<label style="color:#cbd5e1;">CVV</label>
+<input id="cvv" maxlength="3" placeholder="123" required="" type="text"/>
+</div>
+<button class="btn-primary" style="width:100%; margin-top:10px;">Pay Now</button>
+</form>
+</div>
+<!-- ✅ DataService önce -->
+<script src="services/dataService.js"></script>
+<script src="toast.js"></script>
+<script>
+    // payment.html?yachtId=...&checkin=...&checkout=...&guests=...
+    const qs = new URLSearchParams(window.location.search);
+    const yachtId = qs.get("yachtId");
+    const checkin = qs.get("checkin");
+    const checkout = qs.get("checkout");
+    const guests = qs.get("guests");
+
+    document.getElementById("paymentForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      // ✅ login olmuş kullanıcıyı al (DB’de userId gerekecek)
+      const auth = DataService.getAuthUser();
+
+      if (!auth) {
+        window.Toast?.warn?.('Please sign in to complete payment.');
+        const returnUrl = encodeURIComponent(window.location.pathname + window.location.search);
+        window.location.href = `login.html?returnUrl=${returnUrl}`;
+        return;
+      }
+
+      // ✅ booking kaydet (localStorage) — snapshot alanları da ekleyelim
+      const yacht = DataService.getYachtById ? await DataService.getYachtById(yachtId) : null;
+
+      const a = new Date(checkin);
+      const b = new Date(checkout);
+      const nights = (Number.isNaN(a.getTime()) || Number.isNaN(b.getTime()))
+        ? 0
+        : Math.max(0, Math.round((b.getTime() - a.getTime()) / (1000 * 60 * 60 * 24)));
+
+      const price = Number(yacht?.price || 0);
+      const total = price && nights ? price * nights : 0;
+
+      const res = await DataService.createBooking({
+        yachtId,
+        yachtName: yacht?.name || null,
+        userId: auth.id,
+        customerEmail: auth.email,
+        checkin,
+        checkout,
+        guests: guests ? Number(guests) : null,
+        nights,
+        total,
+        paymentStatus: "paid"
+      });
+
+      if (!res || !res.ok) {
+        if (res && res.code === "CONFLICT") {
+          window.Toast?.error?.("This yacht is already booked for the selected dates. Please choose different dates.");
+          setTimeout(() => { window.location.href = "index.html#search"; }, 600);
+          return;
+        }
+        window.Toast?.error?.((res && res.message) ? res.message : "Booking failed");
+        return;
+      }
+
+      // Cross-tab refresh hints (optional)
+      try { localStorage.setItem("bw_bookings_touch", String(Date.now())); } catch {}
+
+      window.Toast?.success?.("Payment Successful ✅ Booking request sent (Pending admin approval).", { duration: 2200 });
+      setTimeout(() => { window.location.href = "orders.html"; }, 650);
+    });
+  </script>
+</body>
+</html>

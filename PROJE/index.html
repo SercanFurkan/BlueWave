@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BlueWave Yacht Rental & Vacations</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <span class="logo-icon">⛵</span>
+                <span class="logo-text">BlueWave Yachts</span>
+            </div>
+
+            <nav class="nav-links">
+                <a href="#hero">Home</a>
+                <a href="#search">Search</a>
+                <a href="yachts.html">Yachts</a>
+                <a href="#packages">Vacations</a>
+                <a href="how-it-works.html">How It Works</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <div id="userArea" style="display:flex; gap:10px; align-items:center;">
+        <a href="login.html" class="btn-primary nav-cta" id="signInBtn">Sign In</a>
+        <a href="signup.html" class="btn-secondary nav-cta" id="signUpBtn">Sign Up</a>
+        <a href="orders.html" class="btn-secondary nav-cta" id="ordersLink" style="display:none;">My Orders</a>
+        <a href="admin.html" class="btn-secondary nav-cta" id="adminLink" style="display:none;">Admin Panel</a>
+        <span id="userBadge" style="display:none; padding:8px 12px; border-radius:999px; background:rgba(255,255,255,0.08); color:#fff; font-size:13px;"></span>
+        <button class="btn-secondary nav-cta" id="logoutBtn" style="display:none;">Logout</button>
+      </div>
+
+
+
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
+        </div>
+
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#hero">Home</a>
+            <a href="#search">Search</a>
+            <a href="yachts.html">Yachts</a>
+            <a href="#packages">Vacations</a>
+            <a href="how-it-works.html">How It Works</a>
+            <a href="#contact">Contact</a>
+            <a href="login.html">Sign In</a>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h1>Explore the Sea with Premium Yacht Rentals</h1>
+            <p>
+                Book luxury yachts and all-inclusive vacation packages in the Mediterranean.
+                Easy online reservation, secure payment, and 24/7 customer support.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#search" class="btn-primary">Start Booking</a>
+                <a href="#yachts" class="btn-secondary">View Yachts</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEARCH -->
+    <section id="search" class="search-section">
+        <div class="section-header">
+            <h2>Find Your Perfect Yacht</h2>
+            <p>Search by destination, dates, and group size.</p>
+        </div>
+
+        <form class="search-form" id="searchForm">
+            <div class="form-group">
+                <label for="destination">Destination</label>
+                <select id="destination" name="destination">
+                    <option value="">Select destination</option>
+                    <option value="Bodrum">Bodrum</option>
+                    <option value="Çeşme">Çeşme</option>
+                    <option value="Antalya">Antalya</option>
+                    <option value="Fethiye">Fethiye</option>
+                    <option value="Marmaris">Marmaris</option>
+                    <option value="Göcek">Göcek</option>
+                    <option value="Kaş">Kaş</option>
+                    <option value="Datça">Datça</option>
+                    <option value="Kuşadası">Kuşadası</option>
+                    <option value="Didim">Didim</option>
+                    <option value="Alanya">Alanya</option>
+                    <option value="İstanbul">İstanbul</option>
+                    <option value="Bozburun">Bozburun</option>
+                    <option value="Gökova">Gökova</option>
+                    <option value="Ayvalık">Ayvalık</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="checkin">Check-in</label>
+                <!-- ✅ küçük ek: inputmode + autocomplete -->
+                <input type="date" id="checkin" name="checkin" inputmode="numeric" autocomplete="off" />
+            </div>
+
+            <div class="form-group">
+                <label for="checkout">Check-out</label>
+                <!-- ✅ küçük ek: inputmode + autocomplete -->
+                <input type="date" id="checkout" name="checkout" inputmode="numeric" autocomplete="off" />
+            </div>
+
+            <div class="form-group">
+                <label for="guests">Guests</label>
+                <input type="number" id="guests" name="guests" min="1" max="20" placeholder="e.g. 6" />
+            </div>
+
+            <div class="form-group">
+                <label for="yachtType">Yacht Type</label>
+                <select id="yachtType" name="yachtType">
+                    <option value="">Any</option>
+                    <option value="motor">Motor Yacht</option>
+                    <option value="sailing">Sailing Yacht</option>
+                    <option value="gulet">Gulet</option>
+                    <option value="catamaran">Catamaran</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-primary search-btn">Search Yachts</button>
+        </form>
+
+        <p id="searchResultText" style="margin-top:12px; color:#9ca3af;"></p>
+
+
+        <!-- Total Price Panel -->
+        <div id="pricePanel"
+            style="display:none; margin-top:14px; padding:14px; border:1px solid rgba(255,255,255,0.08); border-radius:12px;">
+            <div style="color:#e5e7eb; font-weight:600; margin-bottom:6px;">
+                Total Price
+            </div>
+
+            <div id="priceText" style="color:#9ca3af;">
+                Select a yacht to see total cost.
+            </div>
+
+            <!-- ✅ Book Now (hesap sonrası görünecek) -->
+            <button id="bookNowBtn" class="btn-primary" style="width:100%; margin-top:10px; display:none;">
+                Book Now
+            </button>
+        </div>
+
+    </section>
+
+    <!-- YACHTS -->
+    <section id="yachts" class="yacht-section">
+        <div class="section-header">
+            <h2>Featured Yachts</h2>
+            <p>Handpicked options for your next sea adventure.</p>
+        </div>
+
+        <div class="yacht-filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="motor">Motor</button>
+            <button class="filter-btn" data-filter="sailing">Sailing</button>
+            <button class="filter-btn" data-filter="gulet">Gulet</button>
+            <button class="filter-btn" data-filter="catamaran">Catamaran</button>
+        </div>
+
+        <div class="yacht-grid" id="yachtGrid"></div>
+    </section>
+
+    <!-- PACKAGES -->
+    <section id="packages" class="packages-section">
+        <div class="section-header">
+            <h2>All-Inclusive Vacation Packages</h2>
+            <p>Combine yacht rental with routes, meals, and activities.</p>
+        </div>
+
+        <div class="packages-grid">
+            <article class="package-card">
+                <h3>Bodrum Sunset Escape</h3>
+                <p>3 nights · All inclusive · Private chef</p>
+                <p class="package-price">From $2,100</p>
+            </article>
+
+            <article class="package-card">
+                <h3>Fethiye Blue Lagoon Route</h3>
+                <p>5 nights · Breakfast & lunch included</p>
+                <p class="package-price">From $3,450</p>
+            </article>
+
+            <article class="package-card">
+                <h3>Antalya Luxury Escape</h3>
+                <p>4 nights · VIP services</p>
+                <p class="package-price">From $4,100</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact-section">
+        <div class="contact-content">
+            <div>
+                <h2>Contact & Support</h2>
+                <p>Need help planning your trip? Our support team is available 24/7.</p>
+                <p><strong>Email:</strong> support@bluewaveyachts.com</p>
+                <p><strong>Phone:</strong> +90 555 555 55 55</p>
+            </div>
+
+            <div>
+                <form class="contact-form" id="contactForm">
+                    <h3>Send a Message</h3>
+
+                    <div class="form-group">
+                        <label for="c_name">Name Surname</label>
+                        <input type="text" id="c_name" name="name" placeholder="Your name" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="c_email">E-mail</label>
+                        <input type="email" id="c_email" name="email" placeholder="you@example.com" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="c_message">Your Message</label>
+                        <textarea id="c_message" name="message" rows="4" placeholder="Tell us about your trip idea..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Send</button>
+                </form>
+
+                <p id="contactSuccess" style="display:none; margin-top:10px; color:#4ade80;">
+                    ✅ Your message has been sent successfully.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>© 2025 BlueWave Yacht Rental & Vacation Booking System. All rights reserved.</p>
+    </footer>
+
+    <script src="services/dataService.js"></script>
+    <script src="toast.js"></script>
+    <script src="auth-ui.js"></script>
+    <script src="script.js"></script>
+
+
+</body>
+
+</html>

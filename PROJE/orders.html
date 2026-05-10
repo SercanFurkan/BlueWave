@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Orders • BlueWave Yachts</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+
+<body class="orders-bg">
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="navbar-container">
+      <div class="logo">
+        <span class="logo-icon">⛵</span>
+        <span class="logo-text">BlueWave Yachts</span>
+      </div>
+
+      <nav class="nav-links">
+        <a href="index.html#hero">Home</a>
+        <a href="index.html#search">Search</a>
+        <a href="yachts.html">Yachts</a>
+        <a href="index.html#packages">Vacations</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+
+      <div id="userArea" style="display:flex; gap:10px; align-items:center;">
+        <a href="login.html" class="btn-primary nav-cta" id="signInBtn">Sign In</a>
+        <a href="signup.html" class="btn-secondary nav-cta" id="signUpBtn">Sign Up</a>
+        <a href="orders.html" class="btn-secondary nav-cta" id="ordersLink" style="display:none;">My Orders</a>
+        <a href="admin.html" class="btn-secondary nav-cta" id="adminLink" style="display:none;">Admin Panel</a>
+        <span id="userBadge" style="display:none; padding:8px 12px; border-radius:999px; background:rgba(255,255,255,0.08); color:#fff; font-size:13px;"></span>
+        <button class="btn-secondary nav-cta" id="logoutBtn" style="display:none;">Logout</button>
+      </div>
+
+      <button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html#hero">Home</a>
+      <a href="index.html#search">Search</a>
+      <a href="yachts.html">Yachts</a>
+      <a href="index.html#packages">Vacations</a>
+      <a href="how-it-works.html">How It Works</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="orders.html">My Orders</a>
+      <a href="login.html">Sign In</a>
+    </div>
+  </header>
+
+  <main style="max-width:1100px; margin:110px auto 60px; padding:0 20px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:14px; flex-wrap:wrap;">
+      <div>
+        <h1 style="color:#fff; font-size:40px; margin:0;">My Orders</h1>
+        <p style="color:#9ca3af; margin:10px 0 0;">See your paid bookings and trip details.</p>
+      </div>
+      <a class="btn-secondary" href="yachts.html">Browse Yachts</a>
+    </div>
+
+    <div style="margin-top:26px; padding:16px; border:1px solid rgba(255,255,255,0.08); border-radius:16px; background:rgba(0,0,0,0.18);">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+        <div style="color:#e5e7eb; font-weight:600;">Bookings</div>
+        <div id="ordersCount" style="color:#9ca3af;">0 booking(s)</div>
+      </div>
+
+      <div id="ordersList" style="margin-top:14px; display:grid; gap:12px;"></div>
+    </div>
+  </main>
+
+  <script src="services/dataService.js"></script>
+  <script src="toast.js"></script>
+  <script src="auth-ui.js"></script>
+  <script src="orders.js"></script>
+</body>
+</html>

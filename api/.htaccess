@@ -1,0 +1,11 @@
+RewriteEngine On
+
+# If you don't have mod_rewrite, you can still call /api/index.php directly.
+# With rewrite enabled, /api/yachts works.
+RewriteBase /api/
+
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+RewriteRule ^ index.php [QSA,L]

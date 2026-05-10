@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Yachts · BlueWave Yachts</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="navbar-container">
+      <div class="logo">
+        <span class="logo-icon">⛵</span>
+        <span class="logo-text">BlueWave Yachts</span>
+      </div>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#search">Search</a>
+        <a href="yachts.html" class="active">Yachts</a>
+        <a href="index.html#packages">Vacations</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+
+      <div id="userArea" style="display:flex; gap:10px; align-items:center;">
+        <a href="login.html" class="btn-primary nav-cta" id="signInBtn">Sign In</a>
+        <a href="signup.html" class="btn-secondary nav-cta" id="signUpBtn">Sign Up</a>
+        <a href="orders.html" class="btn-secondary nav-cta" id="ordersLink" style="display:none;">My Orders</a>
+        <a href="admin.html" class="btn-secondary nav-cta" id="adminLink" style="display:none;">Admin Panel</a>
+        <span id="userBadge" style="display:none; padding:8px 12px; border-radius:999px; background:rgba(255,255,255,0.08); color:#fff; font-size:13px;"></span>
+        <button class="btn-secondary nav-cta" id="logoutBtn" style="display:none;">Logout</button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero hero-yachts" style="min-height: 60vh;">
+    <div class="hero-content">
+      <h1>Our Yacht Collection</h1>
+      <p>
+        Explore our wide range of luxury yachts, carefully selected
+        to offer comfort, performance, and unforgettable sea experiences.
+      </p>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section style="padding:3rem 2rem; text-align:center; max-width:900px; margin:0 auto;">
+    <p style="color:#9ca3af;">
+      Whether you are looking for a powerful motor yacht, a peaceful sailing
+      yacht, a traditional gulet, or a spacious catamaran, BlueWave Yachts
+      offers the perfect option for every type of traveler.
+    </p>
+  </section>
+
+  <!-- YACHT TYPES -->
+  <section class="yacht-section" style="padding-bottom:4rem;">
+    <div class="section-header">
+      <h2>Yacht Types</h2>
+      <p>Choose the yacht style that best suits your journey.</p>
+    </div>
+
+    <div class="yacht-grid">
+
+      <!-- MOTOR -->
+      <div class="yacht-card">
+        <div class="yacht-type-media">
+          <img src="assets/yacht-types/motor.jpg" alt="Motor Yacht" loading="lazy" />
+          <div class="yacht-type-badge">Motor</div>
+        </div>
+        <div class="yacht-info">
+          <h3>Motor Yachts</h3>
+          <p>
+            High-performance luxury yachts designed for speed,
+            comfort, and elegance. Ideal for long distances and
+            premium experiences.
+          </p>
+          <ul style="color:#9ca3af; font-size:0.9rem;">
+            <li>✔ Fast & powerful</li>
+            <li>✔ Luxury interiors</li>
+            <li>✔ Professional crew</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SAILING -->
+      <div class="yacht-card">
+        <div class="yacht-type-media">
+          <img src="assets/yacht-types/sailing.jpg" alt="Sailing Yacht" loading="lazy" />
+          <div class="yacht-type-badge">Sailing</div>
+        </div>
+        <div class="yacht-info">
+          <h3>Sailing Yachts</h3>
+          <p>
+            Experience the sea naturally with wind-powered sailing
+            yachts. Perfect for calm, eco-friendly, and relaxing trips.
+          </p>
+          <ul style="color:#9ca3af; font-size:0.9rem;">
+            <li>✔ Eco-friendly</li>
+            <li>✔ Quiet & peaceful</li>
+            <li>✔ Romantic atmosphere</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- GULET -->
+      <div class="yacht-card">
+        <div class="yacht-type-media">
+          <img src="assets/yacht-types/gulet.jpg" alt="Gulet" loading="lazy" />
+          <div class="yacht-type-badge">Gulet</div>
+        </div>
+        <div class="yacht-info">
+          <h3>Gulets</h3>
+          <p>
+            Traditional Turkish wooden yachts offering spacious decks
+            and authentic Mediterranean charm.
+          </p>
+          <ul style="color:#9ca3af; font-size:0.9rem;">
+            <li>✔ Large groups</li>
+            <li>✔ Traditional design</li>
+            <li>✔ Comfortable cabins</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- CATAMARAN -->
+      <div class="yacht-card">
+        <div class="yacht-type-media">
+          <img src="assets/yacht-types/catamaran.jpg" alt="Catamaran" loading="lazy" />
+          <div class="yacht-type-badge">Catamaran</div>
+        </div>
+        <div class="yacht-info">
+          <h3>Catamarans</h3>
+          <p>
+            Wide and stable yachts with double hulls, providing extra
+            space, comfort, and balance.
+          </p>
+          <ul style="color:#9ca3af; font-size:0.9rem;">
+            <li>✔ Very stable</li>
+            <li>✔ Spacious decks</li>
+            <li>✔ Ideal for families</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  
+  <section class="our-yachts" id="our-yachts">
+    <div class="section-header">
+      <h2>Our Yachts</h2>
+      <p id="yachtsCountText">Explore our yachts with different styles, capacities, and experiences.</p>
+    </div>
+  
+    <div class="yachts-page-grid" id="yachtsPageGrid">
+      <!-- Cards injected dynamically -->
+    </div>
+  </section>
+
+
+
+  <!-- CTA -->
+  <section class="cta-section" style="padding:4rem 2rem; text-align:center;">
+    <h2>Ready to Explore Our Yachts?</h2>
+    <p>Browse available yachts and start planning your perfect vacation.</p>
+
+    <div style="margin-top:1.5rem;">
+      <a href="index.html#search" class="btn-primary">Search Yachts</a>
+      <a href="index.html#yachts" class="btn-secondary">Featured Yachts</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2025 BlueWave Yacht Rental & Vacation Booking System. All rights reserved.</p>
+  </footer>
+  <script src="services/dataService.js"></script>
+  <script src="toast.js"></script>
+  <script src="auth-ui.js"></script>
+  <script src="yachts-page.js"></script>
+
+
+</body>
+
+</html>

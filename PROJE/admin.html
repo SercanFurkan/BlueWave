@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Panel - BlueWave</title>
+<link href="style.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+</head>
+<body>
+<!-- NAVBAR (index ile aynı görünsün) -->
+<header class="navbar">
+<div class="navbar-container">
+<div class="logo">
+<span class="logo-icon">⛵</span>
+<span class="logo-text">BlueWave Yachts</span>
+</div>
+<nav class="nav-links">
+<a href="index.html#hero">Home</a>
+<a href="index.html#search">Search</a>
+<a href="yachts.html">Yachts</a>
+<a href="index.html#packages">Vacations</a>
+<a href="how-it-works.html">How It Works</a>
+<a href="index.html#contact">Contact</a>
+</nav>
+<div style="display:flex; gap:10px; align-items:center;">
+<a class="btn-secondary nav-cta" href="index.html">Back</a>
+<button class="btn-primary nav-cta" id="adminLogoutBtn">Logout</button>
+</div>
+<button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
+</div>
+<div class="mobile-menu" id="mobileMenu">
+<a href="index.html#hero">Home</a>
+<a href="index.html#search">Search</a>
+<a href="yachts.html">Yachts</a>
+<a href="index.html#packages">Vacations</a>
+<a href="how-it-works.html">How It Works</a>
+<a href="index.html#contact">Contact</a>
+<a href="index.html">Back</a>
+</div>
+</header>
+<!-- CONTENT -->
+<section class="search-section" style="padding-top:110px;">
+<div class="section-header">
+<h2>Admin Panel</h2>
+<p>Manage yachts and track bookings (localStorage for now).</p>
+</div>
+<!-- Top actions -->
+<div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-bottom:14px;">
+<button class="btn-primary" id="refreshAllBtn" style="min-width:160px;">Refresh</button>
+<button class="btn-secondary" id="seedDemoBtn" style="min-width:220px;">Seed Demo Bookings</button>
+<button class="btn-secondary" id="wipeStorageBtn" style="min-width:220px;">Clear Admin Data</button>
+</div>
+<!-- Layout -->
+<div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; max-width:1200px; margin:0 auto;">
+<!-- YACHTS -->
+<div style="padding:16px; border:1px solid rgba(255,255,255,0.08); border-radius:14px; background:rgba(0,0,0,0.25);">
+<h3 style="color:#fff; margin-bottom:10px;">Yachts</h3>
+<!-- Add yacht -->
+<form id="addYachtForm" style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:12px;">
+<div class="form-group">
+<label style="color:#cbd5e1;">Name</label>
+<input id="y_name" placeholder="Blue Pearl" required="" type="text"/>
+</div>
+<div class="form-group">
+<label style="color:#cbd5e1;">Type</label>
+<select id="y_type" required="">
+<option value="motor">motor</option>
+<option value="sailing">sailing</option>
+<option value="gulet">gulet</option>
+<option value="catamaran">catamaran</option>
+</select>
+</div>
+<div class="form-group">
+<label style="color:#cbd5e1;">Location</label>
+<input id="y_location" placeholder="Bodrum" required="" type="text"/>
+</div>
+<div class="form-group">
+<label style="color:#cbd5e1;">Price / night ($)</label>
+<input id="y_price" min="1" placeholder="750" required="" type="number"/>
+</div>
+<div class="form-group">
+<label style="color:#cbd5e1;">Guests</label>
+<input id="y_guests" min="1" placeholder="10" required="" type="number"/>
+</div>
+<div class="form-group">
+<label style="color:#cbd5e1;">Cabins</label>
+<input id="y_cabins" min="1" placeholder="4" required="" type="number"/>
+</div>
+<button class="btn-primary" style="grid-column:1 / -1; width:100%;">Add Yacht</button>
+</form>
+<div id="yachtCount" style="color:#9ca3af; margin-bottom:10px;"></div>
+<div id="adminYachtList" style="display:flex; flex-direction:column; gap:10px;"></div>
+</div>
+<!-- BOOKINGS -->
+<div style="padding:16px; border:1px solid rgba(255,255,255,0.08); border-radius:14px; background:rgba(0,0,0,0.25);">
+<h3 style="color:#fff; margin-bottom:10px;">Bookings</h3>
+<div id="bookingCount" style="color:#9ca3af; margin-bottom:10px;"></div>
+<div id="adminBookingList" style="display:flex; flex-direction:column; gap:10px;"></div>
+        <p style="color:#9ca3af; margin-top:10px; font-size:13px;">
+          Booking records are loaded from the backend API (<code style="color:#e5e7eb;">/api/...</code>).
+        </p>
+</div>
+</div>
+
+<!-- CONTACT MESSAGES -->
+<div style="max-width:1200px; margin:16px auto 0; padding:16px; border:1px solid rgba(255,255,255,0.08); border-radius:14px; background:rgba(0,0,0,0.25);">
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px;">
+    <h3 style="color:#fff; margin:0;">Contact Messages</h3>
+    <button class="btn-secondary" id="refreshMessagesBtn" style="min-width:180px;">Refresh Messages</button>
+  </div>
+  <div id="contactMsgCount" style="color:#9ca3af; margin-bottom:10px;"></div>
+  <div id="contactMsgList" style="display:flex; flex-direction:column; gap:10px;"></div>
+  <p style="color:#9ca3af; margin-top:10px; font-size:13px;">
+    Messages are loaded from <code style="color:#e5e7eb;">/api/contact_messages.php</code>.
+  </p>
+</div>
+</section>
+<script src="services/dataService.js"></script>
+<script src="toast.js"></script>
+<script src="auth-ui.js"></script>
+<script src="script.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

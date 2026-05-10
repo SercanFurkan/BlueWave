@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How It Works · BlueWave Yachts</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    />
+</head>
+
+<body>
+
+<!-- NAVBAR (aynı yapı) -->
+<header class="navbar">
+    <div class="navbar-container">
+        <div class="logo">
+            <span class="logo-icon">⛵</span>
+            <span class="logo-text">BlueWave Yachts</span>
+        </div>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#search">Search</a>
+            <a href="index.html#yachts">Yachts</a>
+            <a href="index.html#packages">Vacations</a>
+            <a href="how-it-works.html" class="active">How It Works</a>
+            <a href="index.html#contact">Contact</a>
+        </nav>
+
+        <div id="userArea" style="display:flex; gap:10px; align-items:center;">
+        <a href="login.html" class="btn-primary nav-cta" id="signInBtn">Sign In</a>
+        <a href="signup.html" class="btn-secondary nav-cta" id="signUpBtn">Sign Up</a>
+        <a href="orders.html" class="btn-secondary nav-cta" id="ordersLink" style="display:none;">My Orders</a>
+        <a href="admin.html" class="btn-secondary nav-cta" id="adminLink" style="display:none;">Admin Panel</a>
+        <span id="userBadge" style="display:none; padding:8px 12px; border-radius:999px; background:rgba(255,255,255,0.08); color:#fff; font-size:13px;"></span>
+        <button class="btn-secondary nav-cta" id="logoutBtn" style="display:none;">Logout</button>
+      </div>
+          
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero hero-how" style="min-height: 60vh;">
+    <div class="hero-content">
+        <h1>How BlueWave Yachts Works</h1>
+        <p>
+            Discover how easy it is to plan and enjoy your luxury yacht vacation
+            with BlueWave Yachts.
+        </p>
+    </div>
+</section>
+
+<!-- STEPS -->
+<section class="steps-section" style="padding: 4rem 2rem;">
+    <div class="section-header">
+        <h2>Simple 3-Step Reservation Process</h2>
+        <p>
+            From search to sailing, we handle everything for a smooth experience.
+        </p>
+    </div>
+
+    <div class="steps-grid" style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem;">
+        
+        <!-- STEP 1 -->
+        <div class="step-card">
+            <span class="step-number">1</span>
+            <h3>Search & Select</h3>
+            <p>
+                Choose your destination, travel dates, number of guests,
+                and preferred yacht type. Our system instantly shows
+                available yachts that match your criteria.
+            </p>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="step-card">
+            <span class="step-number">2</span>
+            <h3>Customize Your Trip</h3>
+            <p>
+                Select optional services such as route planning,
+                onboard meals, water sports, and special requests.
+                Personalize your vacation exactly the way you want.
+            </p>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="step-card">
+            <span class="step-number">3</span>
+            <h3>Confirm & Enjoy</h3>
+            <p>
+                Complete your booking securely. Once confirmed,
+                simply arrive at the marina and enjoy your premium
+                yacht experience with full support.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- EXTRA INFO -->
+<section class="info-section" style="padding:4rem 2rem;background:rgba(255,255,255,0.02);">
+    <div class="section-header">
+        <h2>Why Choose BlueWave Yachts?</h2>
+    </div>
+
+    <div style="max-width:900px;margin:0 auto;text-align:center;color:#9ca3af;">
+        <p>✔ Wide selection of luxury yachts</p>
+        <p>✔ Transparent pricing with no hidden fees</p>
+        <p>✔ Secure booking & trusted partners</p>
+        <p>✔ 24/7 customer support</p>
+        <p>✔ Professional crew & premium service</p>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" style="padding:4rem 2rem;text-align:center;">
+    <h2>Ready to Start Your Journey?</h2>
+    <p>Find your perfect yacht and book your dream vacation today.</p>
+
+    <div style="margin-top:1.5rem;">
+        <a href="index.html#search" class="btn-primary">Start Booking</a>
+        <a href="index.html#yachts" class="btn-secondary">View Yachts</a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <p>© 2025 BlueWave Yacht Rental & Vacation Booking System. All rights reserved.</p>
+</footer>
+<script src="services/dataService.js"></script>
+    <script src="auth-ui.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
